@@ -1,0 +1,16 @@
+WINDOWS TASK SCHEDULER (DAILY BACKUP)
+
+1) Search "Task Scheduler"
+2) Create Basic Task
+   Name: POS Daily Backup
+3) Trigger: Daily
+   Time: 8:00 PM
+4) Action: Start a program
+   Program/script: C:\path\to\backup_pos.bat
+5) Finish
+
+OPTIONAL: CLOUD SYNC
+- Install Google Drive for Desktop
+- Edit backup\sync_to_gdrive.ps1 to point to your Drive letter/path
+- Create another task daily after backup (8:05 PM) to run PowerShell:
+  powershell.exe -ExecutionPolicy Bypass -File "C:\path\to\sync_to_gdrive.ps1"
